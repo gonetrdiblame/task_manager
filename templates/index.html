@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Task Manager</h1>
+
+<form method="post" class="mb-3">
+    <input type="text" name="title" placeholder="Новая задача" class="form-control" required>
+    <button type="submit" class="btn btn-primary mt-2">Добавить</button>
+</form>
+
+<ul class="list-group">
+    {% for task in tasks %}
+    <li class="list-group-item d-flex justify-content-between align-items-center {% if task[2] %}list-group-item-success{% endif %}">
+        {{ task[1] }}
+        <span>
+            <a href="{{ url_for('toggle', task_id=task[0]) }}" class="btn btn-sm btn-warning">✔</a>
+            <a href="{{ url_for('delete', task_id=task[0]) }}" class="btn btn-sm btn-danger">🗑</a>
+        </span>
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}
